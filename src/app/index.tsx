@@ -1,98 +1,135 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
+// app/index.tsx
+// Pantalla de bienvenida de Brugy
+
+import { BrugyLogo } from '@/components/ui/BrugyLogo';
+import { Colors } from '@/constants/Colors';
+import { router } from 'expo-router';
+import {
+  Pressable,
+  StyleSheet,
+  Text,
+  useColorScheme,
+  View,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+export default function SplashScreen() {
+  const scheme = useColorScheme();
+  const C = scheme === 'dark' ? Colors.dark : Colors.light;
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+    <SafeAreaView style={[styles.container, { backgroundColor: C.background }]}>
 
-export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+      {/* Contenido central */}
+      <View style={styles.content}>
+        <BrugyLogo size={92} />
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+        <Text style={[styles.appName, { color: C.text }]}>
+          Brugy
+        </Text>
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+        <Text style={[styles.soy, { color: C.text }]}>
+          Soy.
+        </Text>
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+        <Text style={[styles.tagline, { color: C.textSecondary }]}>
+          Descubre quien eres.{'\n'}Construye quien quieres ser.
+        </Text>
+      </View>
+
+      {/* Botones */}
+      <View style={styles.buttons}>
+        <Pressable
+          style={({ pressed }) => [
+            styles.buttonPrimary,
+            { backgroundColor: C.primary, opacity: pressed ? 0.85 : 1 },
+          ]}
+          onPress={() => router.push('/(onboarding)/quiz-1')}
+        >
+          <Text style={[styles.buttonPrimaryText, { color: '#EEEDFE' }]}>
+            Comenzar gratis
+          </Text>
+        </Pressable>
+
+        <Pressable
+          style={({ pressed }) => [
+            styles.buttonSecondary,
+            { borderColor: C.border, opacity: pressed ? 0.75 : 1 },
+          ]}
+          onPress={() => console.log('ir a login')}
+        >
+          <Text style={[styles.buttonSecondaryText, { color: C.textSecondary }]}>
+            Ya tengo cuenta
+          </Text>
+        </Pressable>
+
+        <Text style={[styles.footnote, { color: C.textMuted }]}>
+          Sin tarjeta · Sin trampa
+        </Text>
+      </View>
+
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
+    paddingHorizontal: 28,
   },
-  safeArea: {
+  content: {
     flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
-  },
-  heroSection: {
-    alignItems: 'center',
     justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
+    alignItems: 'center',
+    gap: 12,
   },
-  title: {
+  appName: {
+    fontSize: 34,
+    fontWeight: '500',
+    letterSpacing: -0.5,
+    marginTop: 10,
+  },
+  soy: {
+    fontSize: 48,
+    fontWeight: '600',
+    letterSpacing: -1,
+    marginTop: -4,
+  },
+  tagline: {
+    fontSize: 15,
     textAlign: 'center',
+    lineHeight: 24,
+    marginTop: 6,
   },
-  code: {
-    textTransform: 'uppercase',
+  buttons: {
+    width: '100%',
+    paddingBottom: 20,
+    gap: 12,
+    alignItems: 'center',
   },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+  buttonPrimary: {
+    width: '100%',
+    paddingVertical: 16,
+    borderRadius: 14,
+    alignItems: 'center',
+  },
+  buttonPrimaryText: {
+    fontSize: 16,
+    fontWeight: '500',
+  },
+  buttonSecondary: {
+    width: '100%',
+    paddingVertical: 16,
+    borderRadius: 14,
+    alignItems: 'center',
+    borderWidth: 1,
+    backgroundColor: 'transparent',
+  },
+  buttonSecondaryText: {
+    fontSize: 15,
+  },
+  footnote: {
+    fontSize: 12,
+    marginTop: 2,
   },
 });
