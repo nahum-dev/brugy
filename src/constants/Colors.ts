@@ -1,0 +1,43 @@
+// constants/Colors.ts
+// Paleta oficial de Brugy — dark mode y light mode
+
+export const Colors = {
+  light: {
+    text: '#1A1245',
+    textSecondary: '#534AB7',
+    textMuted: '#AFA9EC',
+    background: '#F5F4FF',
+    backgroundCard: '#FFFFFF',
+    backgroundInput: '#EEEDFE',
+    tint: '#7F77DD',
+    primary: '#7F77DD',
+    primaryDark: '#534AB7',
+    ice: '#2EB0CC',
+    green: '#5A8F1E',
+    greenBg: '#E8F5DC',
+    border: '#CECBF6',
+    borderLight: '#E2E0FA',
+    streak: '#D4890A',
+    tabIconDefault: '#AFA9EC',
+    tabIconSelected: '#7F77DD',
+  },
+  dark: {
+    text: '#EEEDFE',
+    textSecondary: '#AFA9EC',
+    textMuted: '#534AB7',
+    background: '#0D0820',
+    backgroundCard: '#150D35',
+    backgroundInput: '#1A1040',
+    tint: '#7F77DD',
+    primary: '#7F77DD',
+    primaryDark: '#3C3489',
+    ice: '#5DD6F0',
+    green: '#97C459',
+    greenBg: '#0D2706',
+    border: '#2A1860',
+    borderLight: '#3C3489',
+    streak: '#EF9F27',
+    tabIconDefault: '#534AB7',
+    tabIconSelected: '#7F77DD',
+  },
+};
